@@ -61,7 +61,7 @@ const capabilities: Capability[] = [
 ];
 
 export default function LearnDoCanvas() {
-  const [view, setView] = useState<'dashboard' | 'capability' | 'create-business'>('dashboard');
+  const [view, setView] = useState<'home' | 'dashboard' | 'capability' | 'create-business'>('home');
   const [selectedCapability, setSelectedCapability] = useState<CapabilityId>('payments');
   const [amount, setAmount] = useState('0');
   const [email, setEmail] = useState('');
@@ -144,6 +144,7 @@ export default function LearnDoCanvas() {
     >
       {/* Left Sidebar */}
       <div className="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-6 gap-4">
+        {/* Top section */}
         <div className="flex flex-col gap-4">
           <button
             className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${view === 'dashboard' ? 'bg-black' : 'hover:bg-gray-100'}`}
@@ -164,18 +165,17 @@ export default function LearnDoCanvas() {
 
         <div className="flex-1" />
 
+        {/* Bottom section */}
         <div className="flex flex-col gap-4">
-          <button className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+          <button
+            className={`w-10 h-10 flex items-center justify-center rounded-lg transition-colors ${view === 'home' ? 'bg-black' : 'hover:bg-gray-100'}`}
+            onClick={() => setView('home')}
+          >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M17.9918 3H6.00825C5.61324 2.9999 5.22207 3.07762 4.8571 3.22872C4.49213 3.37981 4.16049 3.60133 3.88114 3.88061C3.60179 4.1599 3.38019 4.49147 3.229 4.85641C3.07782 5.22135 3 5.61249 3 6.0075V17.991C3 18.7889 3.31692 19.5541 3.88105 20.1184C4.44519 20.6827 5.21034 20.9998 6.00825 21H17.9918C18.7897 20.9998 19.5548 20.6827 20.119 20.1184C20.6831 19.5541 21 18.7889 21 17.991V6.0075C21 5.61249 20.9222 5.22135 20.771 4.85641C20.6198 4.49147 20.3982 4.1599 20.1189 3.88061C19.8395 3.60133 19.5079 3.37981 19.1429 3.22872C18.7779 3.07762 18.3868 2.9999 17.9918 3ZM17.727 16.7783C17.727 17.0299 17.6271 17.2713 17.4492 17.4494C17.2713 17.6274 17.0299 17.7276 16.7782 17.7278H7.22325C7.0986 17.7278 6.97516 17.7032 6.86001 17.6555C6.74485 17.6077 6.64023 17.5378 6.55212 17.4496C6.46401 17.3614 6.39414 17.2567 6.3465 17.1416C6.29887 17.0264 6.2744 16.9029 6.2745 16.7783V7.2225C6.2744 7.09785 6.29887 6.97439 6.3465 6.8592C6.39414 6.74401 6.46401 6.63933 6.55212 6.55115C6.64023 6.46297 6.74485 6.39302 6.86001 6.34529C6.97516 6.29757 7.0986 6.273 7.22325 6.273H16.7782C17.0299 6.2732 17.2713 6.37332 17.4492 6.55137C17.6271 6.72941 17.727 6.97081 17.727 7.2225V16.7783Z" fill="#666"/>
-              <path d="M10.0875 14.442C10.0158 14.442 9.94482 14.4278 9.87861 14.4003C9.8124 14.3728 9.75227 14.3325 9.70168 14.2817C9.65109 14.2309 9.61103 14.1706 9.5838 14.1043C9.55657 14.038 9.5427 13.9669 9.543 13.8953V10.0808C9.5426 10.009 9.55639 9.93787 9.58358 9.87146C9.61077 9.80505 9.65081 9.74467 9.70141 9.69379C9.75202 9.64291 9.81218 9.60253 9.87843 9.57498C9.94469 9.54743 10.0157 9.53325 10.0875 9.53325H13.9125C13.9842 9.53335 14.0552 9.5476 14.1214 9.57518C14.1877 9.60277 14.2478 9.64315 14.2984 9.69401C14.3489 9.74487 14.389 9.80521 14.4162 9.87158C14.4434 9.93794 14.4573 10.009 14.457 10.0808V13.8953C14.4572 13.9669 14.4433 14.0379 14.416 14.1042C14.3887 14.1705 14.3487 14.2307 14.2981 14.2815C14.2475 14.3323 14.1874 14.3726 14.1213 14.4001C14.0551 14.4277 13.9842 14.4419 13.9125 14.442H10.0875Z" fill="#666"/>
+              <rect x="4" y="4" width="16" height="16" rx="3" stroke={view === 'home' ? '#fff' : '#666'} strokeWidth="2"/>
+              <rect x="9" y="9" width="6" height="6" rx="1" fill={view === 'home' ? '#fff' : '#666'}/>
             </svg>
           </button>
-        </div>
-
-        <div className="flex-1" />
-
-        <div className="flex flex-col gap-4">
           <button className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
             <SquareRegister size={24} color="#666" />
           </button>
@@ -195,6 +195,113 @@ export default function LearnDoCanvas() {
           </button>
         </div>
       </div>
+
+      {view === 'home' && (
+        <div className="flex-1 bg-white overflow-y-auto">
+          <div className="min-h-full flex flex-col items-center justify-center p-16">
+            <div className="text-center mb-16">
+              <h1
+                className="text-[32px] leading-[1.2] text-black mb-4"
+                style={{ fontFamily: 'ExactBlock, sans-serif' }}
+              >
+                Start selling in seconds
+              </h1>
+              <p
+                className="text-[18px] text-gray-600"
+                style={{ fontFamily: 'CashSans, sans-serif' }}
+              >
+                Choose a business type to explore
+              </p>
+            </div>
+
+            <div className="flex gap-[30px] items-center">
+              {/* Burger Joint Bistro */}
+              <button
+                className="flex flex-col gap-[10px] items-start hover:opacity-80 transition-opacity"
+                onClick={() => {
+                  setSelectedBusiness({emoji: '🍔', color: '#ff87be', name: 'Burger Joint Bistro'});
+                  setView('dashboard');
+                }}
+              >
+                <div className="h-[203px] w-[162px] bg-[#ff87be] rounded-[8px] overflow-hidden flex items-center justify-center">
+                  <div className="text-[48px]">🍔</div>
+                </div>
+                <div className="flex flex-col items-start leading-[1.5]">
+                  <p className="text-[8px] text-gray-500 tracking-wider" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    FOOD & BEVERAGE
+                  </p>
+                  <p className="text-[10px] text-black font-semibold" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    Burger Joint Bistro
+                  </p>
+                </div>
+              </button>
+
+              {/* Salon Berry */}
+              <button
+                className="flex flex-col gap-[10px] items-start hover:opacity-80 transition-opacity"
+                onClick={() => {
+                  setSelectedBusiness({emoji: '✋', color: '#4d00ff', name: 'Salon Berry'});
+                  setView('dashboard');
+                }}
+              >
+                <div className="h-[203px] w-[162px] bg-[#4d00ff] rounded-[8px] overflow-hidden flex items-center justify-center">
+                  <div className="text-[48px]">✋</div>
+                </div>
+                <div className="flex flex-col items-start leading-[1.5]">
+                  <p className="text-[8px] text-gray-500 tracking-wider" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    BEAUTY
+                  </p>
+                  <p className="text-[10px] text-black font-semibold" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    Salon Berry
+                  </p>
+                </div>
+              </button>
+
+              {/* Retro Vintage */}
+              <button
+                className="flex flex-col gap-[10px] items-start hover:opacity-80 transition-opacity"
+                onClick={() => {
+                  setSelectedBusiness({emoji: '🎨', color: '#2563eb', name: 'Retro Vintage'});
+                  setView('dashboard');
+                }}
+              >
+                <div className="h-[203px] w-[162px] bg-blue-600 rounded-[8px] overflow-hidden flex items-center justify-center">
+                  <div className="text-[48px]">🎨</div>
+                </div>
+                <div className="flex flex-col items-start leading-[1.5]">
+                  <p className="text-[8px] text-gray-500 tracking-wider" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    RETAIL
+                  </p>
+                  <p className="text-[10px] text-black font-semibold" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    Retro Vintage
+                  </p>
+                </div>
+              </button>
+
+              {/* Wolfie Wolves */}
+              <button
+                className="flex flex-col gap-[10px] items-start hover:opacity-80 transition-opacity"
+                onClick={() => {
+                  setSelectedBusiness({emoji: '🍀', color: '#224d2e', name: 'Wolfie Wolves'});
+                  setView('dashboard');
+                }}
+              >
+                <div className="h-[203px] w-[162px] bg-[#224d2e] rounded-[8px] overflow-hidden flex items-center justify-center">
+                  <div className="text-[48px]">🍀</div>
+                </div>
+                <div className="flex flex-col items-start leading-[1.5]">
+                  <p className="text-[8px] text-gray-500 tracking-wider" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    SERVICES
+                  </p>
+                  <p className="text-[10px] text-black font-semibold" style={{ fontFamily: 'CashSans, sans-serif' }}>
+                    Wolfie Wolves
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {view === 'dashboard' && (
         <div className="flex-1 bg-white overflow-y-auto">
