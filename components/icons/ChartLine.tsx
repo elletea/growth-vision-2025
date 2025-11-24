@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface ChartLineProps {
-  size?: number | string;
+  size?: number;
   color?: string;
   className?: string;
   style?: React.CSSProperties;
